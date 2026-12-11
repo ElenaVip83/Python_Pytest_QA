@@ -1,0 +1,19 @@
+# Виртуальное окружение
+.venv/
+venv/
+
+# Кэш Python и Pytest
+pycache/
+.pytest_cache/
+*.pyc
+
+# Результаты Allure
+allure-results/
+allure-report/
+
+# Настройки IDE
+.idea/
+
+# Системные файлы Windows
+Thumbs.db
+.DS_Store
