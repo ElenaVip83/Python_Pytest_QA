@@ -23,6 +23,12 @@ def test_get_post(api_session):
     with allure.step("Получение JSON-ответа"):
         data = response.json()
 
+        allure.attach(
+            response.text,
+            name="Ответ API",
+            attachment_type=allure.attachment_type.JSON
+        )
+
     with allure.step("Проверка данных записи"):
         assert data["userId"] == 1
         assert data["id"] == 1
@@ -44,6 +50,13 @@ def test_get_not_found(api_session):
 
     with allure.step("Проверка HTTP-статуса 404"):
         assert response.status_code == 404
+
+    with allure.step("Проверка тела ответа"):
+        allure.attach(
+            response.text,
+            name="Ответ API",
+            attachment_type=allure.attachment_type.TEXT
+        )
 
 
 # POST — создание записи
@@ -68,6 +81,13 @@ def test_create_post(api_session):
 
     with allure.step("Получение JSON-ответа"):
         data = response.json()
+
+    with allure.step("Прикрепление ответа API к отчету"):
+        allure.attach(
+            response.text,
+            name="Ответ API",
+            attachment_type=allure.attachment_type.JSON
+        )
 
     with allure.step("Проверка созданной записи"):
         assert data["title"] == POST_DATA["title"]
@@ -106,6 +126,13 @@ def test_update_post(api_session):
     with allure.step("Получение JSON-ответа"):
         data = response.json()
 
+    with allure.step("Прикрепление ответа API к отчету"):
+        allure.attach(
+            response.text,
+            name="Ответ API",
+            attachment_type=allure.attachment_type.JSON
+        )
+
     with allure.step("Проверка обновлённых данных"):
         assert data["title"] == payload["title"]
         assert data["body"] == payload["body"]
@@ -129,3 +156,10 @@ def test_delete_post(api_session):
 
     with allure.step("Проверка пустого ответа"):
         assert response.json() == {}
+
+    with allure.step("Прикрепление ответа API к отчету"):
+        allure.attach(
+            response.text,
+            name="Ответ API",
+            attachment_type=allure.attachment_type.TEXT
+        )
