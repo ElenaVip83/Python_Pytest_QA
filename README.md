@@ -6,6 +6,8 @@ This project demonstrates API test automation using Python, Pytest, and Requests
 
 The tests are written for the JSONPlaceholder demo API and cover positive, negative, and parameterized scenarios.
 
+The project also includes Allure reporting with detailed test steps and API response attachments.
+
 Tech Stack
 
 - Python 3.14
@@ -20,7 +22,7 @@ Test Coverage
 API Tests
 
 - GET — retrieve an existing post
-- GET — verify a non-existent post
+- GET — verify a non-existent post (404)
 - POST — create a new post
 - PUT — update an existing post
 - DELETE — delete a post
@@ -35,6 +37,19 @@ Negative Tests
 - Create a post with an empty title
 - Create a post without userId
 - Create a post with an empty body
+
+Allure Reporting
+
+Allure is used to generate detailed and interactive test reports.
+
+Implemented reporting features:
+
+- Custom test titles and descriptions
+- Test organization using Feature and Story labels
+- Detailed test steps using "allure.step()"
+- API response attachments
+- JSON response inspection directly in the report
+- Test execution status and duration
 
 Project Structure
 
@@ -66,9 +81,9 @@ pip install -r requirements.txt
 
 Running Tests
 
-Run all tests:
+Run all tests and generate Allure results:
 
-python -m pytest
+python -m pytest --alluredir=allure-results --clean-alluredir
 
 Run API tests:
 
@@ -78,16 +93,21 @@ Run parameterized tests:
 
 python -m pytest tests/test_api_parametrize.py
 
+Run negative tests:
+
+python -m pytest tests/test_api_negative.py
+
 Allure Reports
 
-Generate Allure results:
-
-python -m pytest --alluredir=allure-results
-
-Generate and open the report:
+Generate the Allure report:
 
 allure generate allure-results --clean -o allure-report
+
+Open the report:
+
 allure open allure-report
+
+Note: Allure Commandline must be installed separately. The "allure" command should be available in PATH.
 
 Author
 
@@ -95,4 +115,4 @@ Elena
 
 QA Engineer | API Test Automation
 
-"GitHub Repository" (https://github.com/ElenaVip83/Python_Pytest_QA)
+"GitHub Repository" (https://github.com/ElenaVip83/Python_Pytest_QA)"GitHub Repository" (https://github.com/ElenaVip83/Python_Pytest_QA)
